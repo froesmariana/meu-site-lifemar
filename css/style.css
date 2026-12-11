@@ -1,0 +1,118 @@
+:root{--marinho:#0b2545;--turquesa:#13b5b1;--branco:#fff;--areia:#f1e6cf;--dourado:#d4a94f;--topo:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Manrope",system-ui,sans-serif;line-height:1.6;color:var(--marinho);background:var(--branco)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15}
+h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-bottom:1.5rem}
+h3{font-size:1.35rem;margin-bottom:.5rem}
+:focus-visible{outline:3px solid var(--turquesa);outline-offset:3px}
+
+/* Menu (base: celular) */
+.topo{position:fixed;inset:0 0 auto;z-index:10;height:var(--topo);display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:var(--marinho)}
+.logo{font:700 1.4rem "Fraunces",Georgia,serif;color:var(--areia);text-decoration:none}
+.menu-botao{font:inherit;color:var(--branco);background:none;border:1px solid var(--dourado);border-radius:6px;padding:.35rem .9rem;cursor:pointer}
+.menu{display:none;position:absolute;top:var(--topo);left:0;width:100%;flex-direction:column;background:var(--marinho);padding:.5rem 5% 1rem}
+.menu.aberto{display:flex}
+.menu a{color:var(--branco);text-decoration:none;padding:.7rem 0;font-weight:600}
+.menu a:hover{color:var(--dourado)}
+
+/* Hero (o degradê aparece enquanto não há vídeo) */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(var(--topo) + 2rem) 5% 6rem;overflow:hidden;background:linear-gradient(160deg,var(--marinho),#0f6f86);color:var(--branco)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,37,69,.75),rgba(11,37,69,.15))}
+.hero-texto{position:relative;z-index:1;max-width:760px}
+.hero h1{font-size:clamp(2.4rem,8vw,4.8rem);margin-bottom:1rem}
+.hero p{font-size:1.15rem;margin-bottom:2rem}
+.onda{position:absolute;z-index:1;bottom:-1px;left:0;width:100%;height:70px;fill:var(--branco)}
+.botao{display:inline-block;font:700 1rem "Manrope",system-ui,sans-serif;color:var(--marinho);background:var(--dourado);border:0;border-radius:40px;padding:.95rem 2rem;text-decoration:none;cursor:pointer}
+.botao:hover{background:var(--areia)}
+
+/* Seções */
+.secao{max-width:1140px;margin:0 auto;padding:4.5rem 5%}
+.grade{display:grid;gap:2.5rem}
+.card{display:flex;flex-direction:column;}
+.card video{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--marinho);border-radius:14px;margin-bottom:1rem}
+.reservar{margin-top:auto;align-self:flex-start;background:var(--marinho);color:var(--branco);font-weight:700;text-decoration:none;border-radius:40px;padding:.95rem 2rem}
+.card p{margin-bottom:1.5rem}
+.reservar:hover{background:#16467c}
+.sobre{background:var(--marinho);color:var(--branco)}
+.intro{max-width:60ch;margin-bottom:2rem}
+.diferenciais h3{color:var(--dourado)}
+
+/* Contato */
+.contato{max-width:680px}
+form{display:flex;flex-direction:column;gap:.5rem;background:var(--areia);padding:1.5rem;border-radius:18px}
+label{font-weight:700;margin-top:.5rem}
+input,select,textarea{width:100%;font:inherit;color:var(--marinho);background:var(--branco);border:1px solid #8b97a8;border-radius:8px;padding:.8rem}
+textarea{resize:vertical}
+form .botao{margin-top:1rem;background:var(--marinho);color:var(--branco)}
+form .botao:hover{background:var(--dourado);color:var(--marinho)}
+footer{background:var(--marinho);color:var(--areia);text-align:center;padding:1.5rem}
+
+/* Tablet e computador */
+@media (min-width:768px){
+  .grade{grid-template-columns:repeat(3,1fr);gap:2rem}
+  form{padding:2.5rem}
+}
+
+/* Redes sociais e avaliações */
+.redes{display:flex;gap:1.25rem;font-size:1.3rem}
+.menu .redes a,footer .redes a{color:var(--areia)}
+.redes a:hover{color:var(--dourado)}
+footer .redes{justify-content:center;margin-bottom:.75rem}
+.hero .nota{margin:1.25rem 0 0;font-size:1rem;font-weight:700;color:var(--areia)}
+.prova{margin-bottom:1.5rem;font-weight:700}
+.prova a{color:var(--marinho)}
+
+footer p{margin:0}
+
+/* Seletor de idioma */
+.idioma{position:relative}
+.idioma-botao{font:inherit;font-weight:700;color:var(--branco);background:none;border:1px solid var(--dourado);border-radius:6px;padding:.35rem .8rem;cursor:pointer}
+.idioma-lista{display:none;list-style:none;margin-top:.4rem}
+.idioma.aberto .idioma-lista{display:block}
+.idioma-lista button{font:inherit;color:var(--branco);background:none;border:0;padding:.5rem 0;width:100%;text-align:left;cursor:pointer}
+.idioma-lista button:hover,.idioma-lista button[aria-current]{color:var(--dourado)}
+
+@media (min-width:900px){
+  .menu-botao{display:none}
+  .menu{display:flex;position:static;width:auto;flex-direction:row;align-items:center;gap:1.4rem;padding:0}
+  .menu a{padding:0}
+  .idioma-lista{position:absolute;top:calc(100% + .5rem);right:0;min-width:150px;margin:0;padding:.4rem 1rem;background:var(--marinho);border:1px solid var(--dourado);border-radius:8px}
+}
+
+/* Cards, informações e galeria */
+[hidden]{display:none!important}
+.card video{aspect-ratio:16/9}
+.card p{margin-bottom:.75rem}
+.especial{font-weight:600}
+@media (min-width:768px){.grade.duas{grid-template-columns:repeat(2,1fr)}}
+.info{background:var(--marinho);color:var(--branco)}
+.info h3{color:var(--dourado)}
+.carrossel{position:relative}
+.faixa{display:flex;align-items:flex-start;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.faixa::-webkit-scrollbar{display:none}
+#galeria{padding-top:3rem;padding-bottom:3rem}
+#galeria h2{margin-bottom:1rem}
+.seta{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:var(--marinho);color:var(--branco);font-size:1.7rem;line-height:1;cursor:pointer}
+.seta:hover{background:var(--dourado);color:var(--marinho)}
+.seta.ant{left:.5rem}.seta.prox{right:.5rem}
+select:disabled{opacity:.7}
+
+.icone{display:block;width:44px;height:44px;margin-bottom:.75rem;color:var(--branco)}
+
+/* Galeria: tela cheia no celular, arrastando; tamanho limitado no computador */
+.faixa{gap:.5rem}
+.faixa img{flex:0 0 100%;max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0;scroll-snap-align:start;background:var(--marinho)}
+.carrossel{margin:0 -5vw}
+.seta{display:none}
+@media (min-width:768px){
+  .carrossel{margin:0}
+  .faixa{gap:1rem}
+  .faixa img{flex:0 0 calc(50% - .5rem);max-width:480px;border-radius:12px}
+  .seta{display:block}
+}
+
+/* Diferenciais centralizados */
+.diferenciais>div{text-align:center}
+.diferenciais .icone{margin:0 auto .75rem}
+.diferenciais p{text-align:justify;text-align-last:center}
