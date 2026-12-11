@@ -1,5 +1,5 @@
 // TROQUE pelo número da empresa: país + DDD + número, só dígitos
-const WHATSAPP = "5521999999999";
+const WHATSAPP = "5521981080471";
 const DURACAO_ROLAGEM = 1200; // milissegundos
 
 const botaoMenu = document.querySelector(".menu-botao");
